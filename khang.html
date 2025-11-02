@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Hành Trình Chinh Phục 50K View - Ultimate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0f;
+            --primary-color: #ff0080;
+            --secondary-color: #00d4ff;
+            --accent-color: #ffd700;
+            --text-color: #f0f0f0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+            cursor: default;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #0a0a0f, #1a1a2e);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .view-counter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 20px 0;
+            text-shadow: 0 0 10px var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .view-counter.pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        .main-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.5), 0 0 40px rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .main-link:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.7), 0 0 50px rgba(0, 212, 255, 0.5);
+        }
+
+        section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .cta-list {
+            list-style: none;
+        }
+
+        .cta-list li {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        #message-toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            transition: bottom 0.5s ease;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #message-toast.show {
+            bottom: 30px;
+        }
+
+        #message-toast.success { background: linear-gradient(45deg, #00b09b, #96c93d); }
+        #message-toast.warning { background: linear-gradient(45deg, #f093fb, #f5576c); }
+        #message-toast.error { background: linear-gradient(45deg, #eb3349, #f45c43); }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2em; }
+            .view-counter { font-size: 3em; }
+            .main-link { padding: 15px 30px; font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">💫 Hành Trình Chinh Phục 50K View 💫</h1>
+            <div class="view-counter" id="viewCount">0</div>
+            <p>Mỗi lượt click của bạn đều là quý giá!</p>
+            <a href="https://lazi.vn/user/kien.trung506" id="mainLink" class="main-link" target="_blank">🚀 CLICK ỦNG HỘ MÌNH NGAY! 🚀</a>
+        </header>
+
+        <main>
+            <section id="goal">
+                <h2>📈 Mục Tiêu & Quy Định</h2>
+                <p>Cùng nhau đẩy nhanh tới 50K view! Mỗi lượt hỗ trợ sẽ được tính sau <strong>5 phút</strong>.</p>
+                <p>Hệ thống sẽ tự động ghi nhận khi bạn click. Cảm ơn sự kiên nhẫn và đồng hành của bạn!</p>
+                <p>🎵 Click vào bất kỳ đâu trên màn hình để mở nhạc nhé!</p>
+            </section>
+
+            <section id="how-to-support">
+                <h2>⭐ Các Bước Ủng Hộ</h2>
+                <ul class="cta-list">
+                    <li>1. Click vào nút "CLICK ỦNG HỘ MÌNH NGAY!" ở trên.</li>
+                    <li>2. Trang cá nhân Lazi của mình sẽ mở ra trong một tab mới.</li>
+                    <li>3. Quay lại đây để xem số view đã được cập nhật!</li>
+                    <li>4. Nhớ theo dõi và đánh giá 5 sao trên Lazi của mình nhé 🥰.</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>Tạo với ❤️ bởi Kien Trung & AI</p>
+        </footer>
+    </div>
+
+    <div id="message-toast"></div>
+
+    <script>
+        // Wait for the DOM to be fully loaded before running the script
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- DISABLE DEV TOOLS & ACTIONS (Stable Version) ---
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('dragstart', e => e.preventDefault());
+            document.addEventListener('selectstart', e => e.preventDefault());
+            document.addEventListener('copy', e => e.preventDefault());
+            document.addEventListener('cut', e => e.preventDefault());
+            document.addEventListener('paste', e => e.preventDefault());
+            
+            document.addEventListener('mousedown', e => {
+                if (e.button === 1) { e.preventDefault(); return false; }
+            });
+
+            document.onkeydown = function(e) {
+                if (e.keyCode == 123 || 
+                    (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0))) || 
+                    (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) ||
+                    (e.ctrlKey && e.keyCode == 'S'.charCodeAt(0)) ||
+                    (e.ctrlKey && e.keyCode == 'A'.charCodeAt(0)) ||
+                    (e.ctrlKey && e.keyCode == 'P'.charCodeAt(0))
+                ) {
+                    e.preventDefault();
+                    return false;
+                }
+            };
+
+            // --- PARTICLE BACKGROUND ---
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particlesArray = [];
+            const numberOfParticles = 120;
+            const mouse = { x: null, y: null, radius: 150 };
+
+            window.addEventListener('mousemove', (event) => {
+                mouse.x = event.x;
+                mouse.y = event.y;
+            });
+
+            class Particle {
+                constructor(x, y, directionX, directionY, size, color) {
+                    this.x = x; this.y = y;
+                    this.directionX = directionX; this.directionY = directionY;
+                    this.size = size; this.color = color;
+                }
+                draw() {
+                    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                    ctx.fillStyle = this.color; ctx.fill();
+                }
+                update() {
+                    if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                    if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                    let dx = mouse.x - this.x; let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        if (mouse.x < this.x && this.x < canvas.width - this.size * 10) this.x += 2;
+                        if (mouse.x > this.x && this.x > this.size * 10) this.x -= 2;
+                        if (mouse.y < this.y && this.y < canvas.height - this.size * 10) this.y += 2;
+                        if (mouse.y > this.y && this.y > this.size * 10) this.y -= 2;
+                    }
+                    this.x += this.directionX; this.y += this.directionY; this.draw();
+                }
+            }
+
+            function init() {
+                particlesArray = [];
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let size = (Math.random() * 2) + 1;
+                    let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                    let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                    let directionX = (Math.random() * 0.4) - 0.2;
+                    let directionY = (Math.random() * 0.4) - 0.2;
+                    let color = '#ffffff';
+                    particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+                }
+            }
+            function animate() { requestAnimationFrame(animate); ctx.clearRect(0, 0, innerWidth, innerHeight); for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); } connect(); }
+            function connect() {
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                        if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                            ctx.strokeStyle = `rgba(255, 0, 128, ${1 - distance / 10000})`;
+                            ctx.lineWidth = 0.5; ctx.beginPath();
+                            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                            ctx.lineTo(particlesArray[b].x, particlesArray[b].y); ctx.stroke();
+                        }
+                    }
+                }
+            }
+            window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; init(); });
+            init(); animate();
+
+            // --- VIEW COUNTER LOGIC ---
+            const viewCountElement = document.getElementById('viewCount');
+            const mainLink = document.getElementById('mainLink');
+            const messageToast = document.getElementById('message-toast');
+            const laziUrl = 'https://lazi.vn/user/kien.trung506';
+            const cooldownTime = 5 * 60 * 1000; // 5 minutes
+
+            let currentViews = 0;
+            try {
+                currentViews = parseInt(localStorage.getItem('laziViews') || '0');
+            } catch (e) {
+                console.error("LocalStorage is not available:", e);
+            }
+            viewCountElement.textContent = currentViews.toLocaleString('vi-VN');
+
+            mainLink.addEventListener('click', function(event) {
+                event.preventDefault();
+                const now = Date.now();
+                const lastClickTime = parseInt(localStorage.getItem('lastClickTime') || '0');
+
+                if (now - lastClickTime >= cooldownTime) {
+                    currentViews++;
+                    try {
+                        localStorage.setItem('laziViews', currentViews);
+                        localStorage.setItem('lastClickTime', now);
+                    } catch (e) {
+                        console.error("LocalStorage is not available:", e);
+                    }
+                    viewCountElement.textContent = currentViews.toLocaleString('vi-VN');
+                    viewCountElement.classList.remove('pulse'); void viewCountElement.offsetWidth; viewCountElement.classList.add('pulse');
+                    showMessage('Cảm ơn bạn! View đã được cập nhật thành công! 🎉', 'success');
+                } else {
+                    const remainingTime = cooldownTime - (now - lastClickTime);
+                    const minutes = Math.floor(remainingTime / 60000);
+                    const seconds = Math.floor((remainingTime % 60000) / 1000);
+                    showMessage(`Bạn đã hỗ trợ rồi. Vui lòng quay lại sau ${minutes} phút ${seconds} giây nhé! ⏰`, 'warning');
+                }
+                window.open(laziUrl, '_blank');
+            });
+
+            // --- CLICK ANYWHERE TO OPEN MUSIC ---
+            const musicUrl = 'https://www.youtube.com/watch?v=hL9qE2H725g&list=RDhL9qE2H725g&start_radio=1';
+            document.body.addEventListener('click', function(event) {
+                if (event.target.id !== 'mainLink') {
+                    window.open(musicUrl, '_blank');
+                }
+            });
+
+            function showMessage(message, type) {
+                messageToast.textContent = message;
+                messageToast.className = 'show ' + type;
+                setTimeout(() => { messageToast.className = messageToast.className.replace('show', ''); }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
